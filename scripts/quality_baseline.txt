@@ -1,0 +1,21 @@
+# docs quality baseline — 存量豁免，只卡增量
+# generated 2026-11-11 15:11:49
+# format: relpath|KIND|message  (no line number; POSIX paths for CI)
+# 生成后请随 check_quality.py 一起提交，本机与 GitHub Actions 共用。
+# 清理存量债务时，从本文件删掉对应行即可让该问题重新被门禁拦住。
+docs/02_design_docs/hld_writing_guide.md|LINK|broken relative link -> ../_static/uml/<feature>_class.svg
+docs/02_design_docs/hld_writing_guide.md|LINK|broken relative link -> ../_static/uml/<feature>_sequence.svg
+docs/02_design_docs/hld_writing_guide.md|TERM|use 'GitHub' instead of 'github'
+docs/feature/company_doc_init_toolchain_eval.md|TERM|use 'GitHub' instead of 'github'
+docs/feature/hld/actors_tech_writing.md|TERM|use 'GitHub' instead of 'github'
+docs/feature/hld/boam_uc_hld_guide.md|LINK|broken relative link -> ...svg
+docs/feature/hld/boam_uc_hld_guide.md|LINK|broken relative link -> ../../_static/uml/<uc_id>.svg
+docs/feature/hld/boam_uc_hld_guide.md|LINK|broken relative link -> other_page.md
+docs/feature/hld/boam_uc_hld_guide.md|LINK|broken relative link -> rmgmt_beamforming_calibration_window_deletion.md
+docs/feature/hld/boam_uc_hld_guide.md|LINK|broken relative link -> rmgmt_cancel_faults.md
+docs/feature/hld/boam_uc_hld_guide.md|LINK|broken relative link -> rmgmt_resources_serving_cell_deletion.md
+docs/feature/hld/boam_uc_hld_guide.md|LINK|broken relative link -> rmgmt_transport_configuration_deletion.md
+docs/feature/hld/hl02_templates.md|TERM|use 'GitHub' instead of 'github'
+docs/feature/hld/hl03_pipeline.md|TERM|use 'GitHub' instead of 'github'
+docs/feature/hld/hld_writing_guide.md|LINK|broken relative link -> ../../_static/uml/<name>.svg
+docs/source/roles/TeamLeadWriter-TW.md|TERM|use 'Docs-as-Code' instead of 'Docs as Code'

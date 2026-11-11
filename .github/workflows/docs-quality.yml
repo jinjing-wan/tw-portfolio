@@ -1,0 +1,50 @@
+name: docs-quality
+
+# 并列新增，不覆盖 .github/workflows/docs.yml（那是 Pages 部署链）。
+# 三项门禁：术语一致性 / 相对链接 / Sphinx 构建零警告。
+on:
+  pull_request:
+    paths:
+      - 'docs/**'
+      - 'scripts/check_quality.py'
+      - 'scripts/quality_baseline.txt'
+      - '.github/workflows/docs-quality.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'scripts/check_quality.py'
+      - 'scripts/quality_baseline.txt'
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Sphinx toolchain
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # 存量豁免、只卡增量：quality_baseline.txt 随仓提交，本机与 CI 共用
+      # （路径用 POSIX 风格，Windows 本地跑出的 baseline 在 Ubuntu 上同样命中）。
+      # 上线首日仓库已有 36 条存量问题，若全报出来门禁会被研发直接关掉。
+      - name: Terminology + link gate (new issues only)
+        run: python scripts/check_quality.py
+
+      - name: Build docs with zero-warning gate
+        run: sphinx-build -b html -W --keep-going docs docs/_build/html
+
+      # 可选：启用真正的 Vale 术语门禁（需先在仓内放 .vale.ini + styles/）。
+      # 本机未装 Vale，W1 先以 check_quality.py 的术语映射作等价实现。
+      # - name: Vale terminology lint
+      #   uses: errata-ai/vale-action@reviewdog
+      #   with:
+      #     files: docs
+      #   env:
+      #     GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
