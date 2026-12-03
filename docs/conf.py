@@ -75,7 +75,7 @@ exclude_patterns = ["_build", "_internal", "Thumbs.db", ".DS_Store"]
 # -- HTML 输出配置 --------------------------------------------
 html_theme = "alabaster"
 html_static_path = ["_static"]
-html_extra_path = ["../.nojekyll"]  # 部署 GitHub Pages 时自动带 .nojekyll
+html_extra_path = ["../.nojekyll", "portfolio_site"]  # .nojekyll + 独立 HTML 版作品集（目录内容拷至站点根，发布后访问 /portfolio_html/）
 
 # 左侧导航折叠：分组标题（toctree :caption:）默认折叠，点击展开子页面。
 # 详见 docs/_static/sidebar_collapse.{css,js}。

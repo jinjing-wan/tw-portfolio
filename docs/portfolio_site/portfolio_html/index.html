@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>万金晶 · 技术文档作品集</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --ink:#1B2420; --ink-2:#3C4942; --muted:#79847D;
+  --paper:#F5F6F4; --white:#fff;
+  --rule:#D8DBD2; --rule-2:#B9BEB4;
+  --accent:#1E5C56; --accent-soft:#E6EEEB;
+  --warn:#8F600A; --warn-bg:#FAF2DF;
+  --code:#ECEEE7;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",SimSun,serif;
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",-apple-system,"Segoe UI",sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --lat:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:16.5px;line-height:1.9;letter-spacing:.01em}
+img,svg,pre{max-width:100%}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(30,92,86,.35)}
+a:hover{border-bottom-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* ---------- 封面 ---------- */
+.cover{background:#17211D;color:#EAEDE8;position:relative;overflow:hidden;
+  min-height:100vh;display:flex;flex-direction:column;padding:40px 0 34px}
+.cover::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:46px 46px;
+  mask-image:radial-gradient(ellipse at 70% 20%,#000 25%,transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse at 70% 20%,#000 25%,transparent 78%)}
+.wrap{max-width:920px;margin:0 auto;padding:0 28px;width:100%}
+.cover .wrap{position:relative;z-index:1}
+.docid{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:#9AA79E;
+  display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.14)}
+.cover-mid{margin-top:auto;margin-bottom:auto;padding:56px 0 40px}
+.kicker{font-size:13px;color:#8FA096;letter-spacing:.12em;margin:0 0 22px}
+h1{font-family:var(--sans);font-weight:300;font-size:clamp(46px,7.2vw,78px);
+  line-height:1.08;letter-spacing:-.02em;margin:0 0 30px;color:#F2F4EF}
+.hero{font-family:var(--serif);font-size:clamp(17px,2.3vw,22px);line-height:1.85;
+  color:#C6D0C8;margin:0;max-width:22em;border-left:2px solid #3E6B62;padding-left:18px}
+.cover-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;
+  flex-wrap:wrap;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);
+  font-size:14px;color:#A9B5AC;line-height:1.9}
+.cover-foot b{color:#EDF0EA;font-weight:600;font-size:15px}
+.cover-foot .r{text-align:right;font-family:var(--mono);font-size:12px;color:#8FA096}
+
+/* ---------- 页面块 ---------- */
+.sec{max-width:920px;margin:0 auto;padding:76px 28px 20px;position:relative}
+.sec-full{max-width:none;padding:0}
+.chap{position:absolute;top:38px;right:30px;margin:0;padding:0;
+  font-family:Georgia,"Times New Roman",serif;font-style:italic;
+  font-size:108px;line-height:.9;color:var(--accent);opacity:.10;
+  letter-spacing:-.05em;pointer-events:none;user-select:none}
+h2{position:relative;z-index:1;font-size:29px;font-weight:600;line-height:1.42;letter-spacing:-.01em;margin:0 0 8px}
+h2 .en-sub{display:block;font-family:var(--mono);font-size:12px;font-weight:400;
+  letter-spacing:.06em;color:var(--muted);margin-top:8px}
+.lede{color:var(--ink-2);font-size:17px;margin:14px 0 30px;max-width:38em}
+h3{font-size:18.5px;font-weight:600;margin:40px 0 10px;letter-spacing:0}
+h4{font-size:15px;font-weight:600;margin:26px 0 8px;color:var(--ink-2)}
+p{margin:0 0 14px;max-width:38em}
+.hr{height:1px;background:var(--rule);margin:34px 0;border:0}
+ul.tight{margin:10px 0 20px;padding-left:20px;font-size:14.5px;color:var(--ink-2)}
+ul.tight li{margin-bottom:7px;max-width:40em;line-height:1.8}
+blockquote{margin:16px 0 22px}
+.tocback{margin:34px 0 0;font-size:13.5px;color:var(--muted);border-top:1px solid var(--rule);padding-top:14px}
+.tocback a{border:0;color:var(--muted);font-family:var(--mono);font-size:12px}
+.tocback a:hover{color:var(--accent)}
+
+/* ---------- 文档信息 / 目录 ---------- */
+.meta-grid{display:grid;grid-template-columns:150px 1fr;gap:0;margin:26px 0 34px;
+  border-top:1.5px solid var(--ink);border-bottom:1px solid var(--rule)}
+.meta-grid dt{font-size:13px;color:var(--muted);padding:11px 0;border-bottom:1px solid var(--rule)}
+.meta-grid dd{margin:0;padding:11px 0;font-size:14.5px;border-bottom:1px solid var(--rule);color:var(--ink-2)}
+.meta-grid dt:nth-last-of-type(1),.meta-grid dd:nth-last-of-type(1){border-bottom:0}
+
+.toc{margin:8px 0 0;padding:0;list-style:none;border-top:1.5px solid var(--ink)}
+.toc li{border-bottom:1px solid var(--rule)}
+.toc a{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:15px 2px;
+  border:0;color:var(--ink);align-items:baseline}
+.toc a:hover{background:var(--accent-soft)}
+.toc .n{font-family:Georgia,serif;font-style:italic;font-size:19px;color:var(--accent);opacity:.75}
+.toc .t{font-size:17px;font-weight:600;display:block;line-height:1.5}
+.toc .d{display:block;font-size:13.5px;color:var(--muted);font-weight:400;margin-top:3px;line-height:1.6}
+
+/* ---------- 表格 ---------- */
+.tw{overflow-x:auto;margin:18px 0 28px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.68;
+  font-variant-numeric:tabular-nums;background:var(--white)}
+caption{caption-side:top;text-align:left;font-size:12.5px;color:var(--muted);padding:0 0 7px}
+th{text-align:left;font-weight:600;color:var(--ink);border-bottom:1.5px solid var(--ink);
+  padding:9px 12px;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:9px 12px;vertical-align:top;color:var(--ink-2)}
+tbody tr:last-child td{border-bottom:1.5px solid var(--rule-2)}
+td b,th b{color:var(--ink)}
+.col-n{width:34px;color:var(--muted);font-family:var(--mono);font-size:12.5px}
+
+/* ---------- 提示框 ---------- */
+.note,.warn{margin:18px 0;padding:12px 16px;font-size:14.5px;line-height:1.75;color:var(--ink-2)}
+.note{border-left:3px solid var(--rule-2);background:#EDEEE9}
+.warn{border-left:3px solid var(--warn);background:var(--warn-bg);color:#5C4208}
+.note b,.warn b{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;
+  margin-bottom:2px;color:var(--muted)}
+.warn b{color:var(--warn)}
+
+/* ---------- 步骤 ---------- */
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:18px 0 22px;max-width:40em}
+ol.steps>li{counter-increment:s;position:relative;padding-left:40px;margin-bottom:16px;max-width:none}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:4px;width:23px;height:23px;
+  border:1px solid var(--accent);color:var(--accent);border-radius:50%;
+  font-family:var(--mono);font-size:12px;line-height:21px;text-align:center}
+.res{display:block;font-size:14.5px;color:var(--accent);background:var(--accent-soft);
+  padding:6px 10px;margin-top:6px}
+.res i{font-style:normal;font-weight:600;font-family:var(--mono);font-size:11.5px;margin-right:6px;opacity:.8}
+
+/* ---------- 英文样章 ---------- */
+.langbar{display:flex;align-items:center;gap:14px;margin:52px 0 22px}
+.langbar::after{content:"";flex:1;height:1px;background:var(--rule)}
+.langbar span{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--muted)}
+.en{font-family:var(--lat);letter-spacing:0;line-height:1.72;font-size:16px;color:var(--ink)}
+.en p,.en ul,.en ol.steps{max-width:70ch}
+.en h3{font-family:var(--lat);font-size:18px;letter-spacing:-.01em}
+.en h4{font-family:var(--lat);font-size:14.5px;letter-spacing:.02em;color:var(--ink-2)}
+.en table{font-size:14px}
+.en .res{font-size:14px}
+
+/* ---------- 对照 ---------- */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:20px 0 26px;
+  border:1px solid var(--rule);background:var(--white)}
+.ba>div{padding:16px 18px}
+.ba>div+div{border-left:1px solid var(--rule);background:#F1F6F3}
+.ba h4{margin:0 0 8px;font-size:12px;letter-spacing:.06em;color:var(--muted)}
+.ba .why{grid-column:1/-1;border-left:0;border-top:1px solid var(--rule);
+  background:#FBFBF8;font-size:14px;color:var(--ink-2)}
+.ba p{font-size:14.5px;margin:0 0 8px;max-width:none}
+.ba p:last-child{margin-bottom:0}
+.ba .bad{color:#7A4A42}
+.ba .good{color:#1B4A44}
+
+/* ---------- 事例卡 ---------- */
+.ev{border-top:1.5px solid var(--ink);padding:17px 0 15px;margin:0}
+.ev-body{display:grid;grid-template-columns:170px 1fr;gap:28px}
+.ev-k{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.8}
+.ev-v h4{margin:0 0 6px;font-size:16px;color:var(--ink)}
+.ev-v p{font-size:14.5px;margin:0;max-width:34em}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:30px 0 10px;
+  border-top:1.5px solid var(--ink);border-bottom:1px solid var(--rule)}
+.stat{padding:18px 16px 16px 0}
+.stat+.stat{border-left:1px solid var(--rule);padding-left:20px}
+.stat b{display:block;font-family:Georgia,serif;font-size:33px;line-height:1.1;
+  color:var(--accent);font-weight:400;font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+
+/* ---------- 结尾 ---------- */
+.end{padding-bottom:90px}
+.end .contact{display:grid;grid-template-columns:110px 1fr;gap:0;margin:24px 0;
+  border-top:1.5px solid var(--ink)}
+.end .contact dt{font-size:13px;color:var(--muted);padding:10px 0;border-bottom:1px solid var(--rule)}
+.end .contact dd{margin:0;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
+
+/* ---------- 工具条 ---------- */
+.bar{position:fixed;right:18px;bottom:18px;display:flex;gap:8px;z-index:20;
+  opacity:0;pointer-events:none;transition:opacity .35s ease}
+.bar.on{opacity:1;pointer-events:auto}
+.bar button{font-family:var(--sans);font-size:13px;color:#F2F4EF;background:#1B2420;
+  border:0;padding:10px 16px;cursor:pointer;letter-spacing:.02em}
+.bar button:hover{background:var(--accent)}
+@media (prefers-reduced-motion:reduce){.bar{transition:none}}
+.printhint{font-size:12.5px;color:var(--muted);margin-top:8px}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  .sec{padding:56px 20px 10px}
+  .wrap{padding:0 20px}
+  .ev-body{grid-template-columns:1fr;gap:8px}
+  .ba{grid-template-columns:1fr}
+  .ba>div+div{border-left:0;border-top:1px solid var(--rule)}
+  .meta-grid{grid-template-columns:110px 1fr}
+  .chap{font-size:64px;top:24px;right:20px}
+  h2{font-size:23px}
+  .sheet{padding:22px 18px 20px}
+  .lede{font-size:16px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3){border-left:0;padding-left:0}
+  .stat:nth-child(3),.stat:nth-child(4){border-top:1px solid var(--rule);padding-top:16px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+@media print{
+  @page{size:A4;margin:16mm 15mm 15mm}
+  html{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  body{background:#fff;font-size:10.2pt;line-height:1.72}
+  .no-print{display:none!important}
+  .cover{min-height:0;height:258mm;page-break-after:always;padding:0 0 20mm}
+  .cover .wrap{padding:0}
+  .cover-mid{padding:40mm 0 0}
+  .sec{max-width:none;padding:0 0 6mm;page-break-before:always}
+  .sec:first-of-type{page-break-before:auto}
+  h2{font-size:20pt;page-break-after:avoid}
+  h3,h4{page-break-after:avoid}
+  p,li{orphans:3;widows:3}
+  table,.note,.warn,.ev,.ba,ol.steps>li{page-break-inside:avoid}
+  .stat b{font-size:24pt}
+  .chap{top:-2mm;right:0;font-size:52pt;opacity:.09}
+  a{color:initial;border:0}
+  .toc a{background:none}
+  .tocback,.bar{display:none!important}
+}
+
+/* ---------- 样章纸张 ---------- */
+.sheet{background:var(--white);border:1px solid var(--rule);padding:30px 34px 26px;margin:22px 0 30px}
+.sheet-hd{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.04em;
+  border-bottom:1px solid var(--rule);padding-bottom:9px;margin-bottom:26px}
+.sheet h3{margin-top:30px}
+.sheet h3:first-of-type{margin-top:0}
+.sheet dl.cond{margin:12px 0 22px;font-size:14.5px;display:grid;grid-template-columns:88px 1fr;gap:4px 14px}
+.sheet dl.cond dt{color:var(--muted);font-size:13px}
+.sheet dl.cond dd{margin:0}
+.sheet ul.tight{margin:8px 0 16px;padding-left:20px;font-size:14.5px;color:var(--ink-2)}
+.sheet ul.tight li{margin-bottom:4px;max-width:38em}
+.intent{list-style:none;padding:0;margin:8px 0 26px;display:grid;gap:0;border-top:1.5px solid var(--ink)}
+.intent li{padding:11px 0;border-bottom:1px solid var(--rule);font-size:14.5px;color:var(--ink-2);max-width:42em}
+.intent li b{color:var(--ink);font-weight:600}
+@media print{.sheet{border:0;padding:0;margin:0 0 6mm}}
+</style>
+</head>
+<body>
+
+<!-- ============ 封面 ============ -->
+<header class="cover">
+  <div class="wrap">
+    <div class="docid">
+      <span>TW-PF-2026-12</span>
+      <span>版本 1.0</span>
+      <span>密级 · 公开</span>
+    </div>
+  </div>
+
+  <div class="wrap cover-mid">
+    <p class="kicker">应聘 文档工程师 · 易能（杭州）</p>
+    <h1>技术文档<br>作品集</h1>
+    <p class="hero">把没人讲得清的系统，写成新人照着就能干活的文档。</p>
+  </div>
+
+  <div class="wrap">
+    <div class="cover-foot">
+      <div>
+        <b>万金晶</b><br>
+        杭州 · 联系方式见简历附件
+      </div>
+      <div class="r">
+        5 份原创样例<br>
+        3 段真实经历<br>
+        1 套可落地的文档规范
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 文档信息 ============ -->
+<section class="sec" id="meta">
+  <h2>文档信息<span class="en-sub">DOCUMENT CONTROL</span></h2>
+  <p class="lede">这一页开始，是作品本身。先说明它是什么、边界在哪，再看内容。</p>
+
+  <dl class="meta-grid">
+    <dt>文档编号</dt><dd>TW-PF-2026-12</dd>
+    <dt>版本 / 日期</dt><dd>1.0 ／ 2026-12-03</dd>
+    <dt>编制</dt><dd>万金晶</dd>
+    <dt>适用岗位</dt><dd>文档工程师 · 技术文档工程师 · 产品文档</dd>
+    <dt>受众</dt><dd>招聘负责人、用人部门负责人；可用于投递、面试讲解与内部传阅</dd>
+    <dt>样例说明</dt><dd>作品一至作品五的产品名 <b>StorLink 储能云平台</b> 为虚构示例，其中的界面、数据与指标均为方法演示，不是任何厂商的真实产品；真实经历部分已脱敏，不含公司名、产品代号与客户名。</dd>
+  </dl>
+
+  <h3>修订记录</h3>
+  <div class="tw">
+    <table>
+      <caption>表 0-1　修订记录</caption>
+      <thead>
+        <tr><th class="col-n">版本</th><th>日期</th><th>内容</th><th>编制</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1.0</td><td>2026-12-03</td><td>初稿：五份样例作品、真实经历、上手方法</td><td>万金晶</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <b>关于这份作品集</b>
+    我没有把简历复述一遍。这里放的是文档本身：一节手册、一份清单、一页需求、一次改写记录、一套规范。你可以只看第 02 节判断我的中文，看第 02 节下半部分判断我的英文，看第 04 节判断我能不能把用户的模糊诉求变成能验收的需求，看第 06 节判断我有没有体系。
+  </div>
+</section>
+
+<!-- ============ 目录 ============ -->
+<section class="sec" id="toc">
+  <h2>目录<span class="en-sub">CONTENTS</span></h2>
+  <p class="lede">建议阅读顺序：01 → 02 → 06。有时间再看 03、04、05、07、08。</p>
+
+  <ul class="toc">
+    <li><a href="#s01"><span class="n">01</span><span><span class="t">一页看完：这份岗位要什么，我有什么</span><span class="d">JD 逐条对应，不写形容词，只写证据和位置</span></span></a></li>
+    <li><a href="#s02"><span class="n">02</span><span><span class="t">作品一｜产品手册样章（中英双语）</span><span class="d">告警处置：任务导向的步骤、决策表、可观察结果、中英术语一致</span></span></a></li>
+    <li><a href="#s03"><span class="n">03</span><span><span class="t">作品二｜快速上手指南</span><span class="d">新站接入后 15 分钟自检：一张清单，每项都有期望值</span></span></a></li>
+    <li><a href="#s04"><span class="n">04</span><span><span class="t">作品三｜从用户一句话到需求文档</span><span class="d">澄清目的 → 用户故事与验收标准 → 数据口径 → 需要改哪些文档</span></span></a></li>
+    <li><a href="#s05"><span class="n">05</span><span><span class="t">作品四｜文档优化记录</span><span class="d">可用性测试 → 卡点归类 → 逐句改写 → 指标回收 → 写回规范</span></span></a></li>
+    <li><a href="#s06"><span class="n">06</span><span><span class="t">作品五｜文档体系</span><span class="d">信息架构、12 条写作规则、中英术语表、评审清单</span></span></a></li>
+    <li><a href="#s07"><span class="n">07</span><span><span class="t">真实经历（脱敏）</span><span class="d">规范文档体系被 200+ 工程师使用；Docs-as-Code；逆向补齐缺失文档</span></span></a></li>
+    <li><a href="#s08"><span class="n">08</span><span><span class="t">方法：给我一个陌生产品，前 7 天做什么</span><span class="d">可以直接在贵司复用的上手流程</span></span></a></li>
+    <li><a href="#s09"><span class="n">09</span><span><span class="t">联系与进一步材料</span><span class="d"></span></span></a></li>
+  </ul>
+</section>
+
+<!-- ============ 01 能力 ============ -->
+<section class="sec" id="s01">
+  <p class="chap">01</p>
+  <h2>一页看完：这份岗位要什么，我有什么<span class="en-sub">CAPABILITY MAP</span></h2>
+
+  <p class="lede">岗位职责其实只有三条：把产品写成用户看得懂的中英文文档；听懂用户要什么，把它变成需求文档和技术文档；根据用户反馈改文档。任职要求里真正的硬门槛只有一条：英语读写。</p>
+
+  <p>我把这三条拆成下面这张表。每一行都给证据，并注明证据在第几节——不写"具备良好的文字功底"这种话，那种话说给谁听都一样。</p>
+
+  <div class="tw">
+    <table>
+      <caption>表 1-1　岗位要求与证据对应</caption>
+      <thead>
+        <tr><th style="width:31%">岗位要求（原文要点）</th><th style="width:52%">我拿得出来的证据</th><th style="width:17%">位置</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>编写中文和英文技术文档</b>，如产品说明书、使用手册</td>
+          <td>12 年外企环境，英文为工作语言：英文规范撰写、英文评审会主持与参与（CET-6）。本作品集第 02 节的中英文是同一章节的两个版本，可直接比对句式与术语是否一致。</td>
+          <td>02</td>
+        </tr>
+        <tr>
+          <td><b>准确了解用户需求的目的</b>，形成需求文档和相关技术文档</td>
+          <td>做过 3.5 年规范与接口定义（Entity Specification）：需求澄清 → 接口定义 → 规范撰写 → 跨子系统对齐 → 变更影响分析。第 04 节用一份完整样例演示"从用户一句话到可验收的需求"。</td>
+          <td>04</td>
+        </tr>
+        <tr>
+          <td><b>根据用户意见优化文档</b>，提升用户满意度</td>
+          <td>第 05 节是一份真实的改写记录：5 人可用性测试 → 卡点归类 → 逐句改写 → 指标回收 → 把改法写回规范。不是"听取意见后优化"这种空话。</td>
+          <td>05</td>
+        </tr>
+        <tr>
+          <td>良好的<b>英语阅读和写作</b>能力</td>
+          <td>CET-6；12 年跨国团队协作，每周 2–3 次跨时区英文会议；英文 Spec 撰写，文档 PR 由技术主管、集成测试主管、关联领域负责人三方评审。</td>
+          <td>02 / 07</td>
+        </tr>
+        <tr>
+          <td>良好的<b>逻辑思维与文字表达</b>功底</td>
+          <td>第 06 节给出文档地图、12 条写作规则、中英术语表与 8 项评审清单——这是把"文字功底"变成可检查、可交接的东西。</td>
+          <td>06</td>
+        </tr>
+        <tr>
+          <td><b>快速学习</b>企业级产品，做到理解产品</td>
+          <td>在一个 15 万行级代码的系统里，用源码走读、执行日志、相邻模块接口比照，2 周补齐约 15 页核心流程规范；新人凭这套文档 3–5 天能上手维护。第 08 节是这套方法的通用版，可以直接用在贵司的产品上。</td>
+          <td>07 / 08</td>
+        </tr>
+        <tr>
+          <td>工科背景、计算机相关专业优先</td>
+          <td>计算机科学与技术本科（全日制）；10 年 C/C++ 工程背景——能读懂代码和接口，这是我敢从源码反推文档的底气。</td>
+          <td>07</td>
+        </tr>
+        <tr>
+          <td><b>乐观、积极、皮实</b></td>
+          <td>不喊口号。给两件事自己判断：跨四个团队 24 小时定位一个缺失依赖；方案被判定做不了之后，把缺失部分谈成下一版本补齐、主体按期交付。</td>
+          <td>07</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>我对文档只有一条验收标准：<b>用户照着做，能做完。</b>写完了不算，写得漂亮也不算。凌晨两点值班的人打开手册，三十秒内要知道下一步点哪里——这句话决定了后面所有样例的写法。</p>
+
+  <p class="tocback"><a href="#toc">↑ 返回目录</a></p>
+</section>
+
+<!-- ============ 02 作品一 ============ -->
+<section class="sec" id="s02">
+  <p class="chap">02</p>
+  <h2>作品一｜产品手册样章：查看并处置一条告警<span class="en-sub">SAMPLE 01 — USER MANUAL, BILINGUAL</span></h2>
+
+  <p class="lede">这一节是一份真的手册章节。读者是储能电站的值班运维：凌晨两点系统报了一条温度告警，他要在一分钟内决定去不去现场。</p>
+
+  <ul class="intent">
+    <li><b>按任务组织，不按菜单组织。</b>标题是用户要做的事（"查看并处置一条告警"），不是功能名（"告警中心"）。用户不知道功能叫什么，但知道自己要干什么。</li>
+    <li><b>每个动作后面跟一个可观察的结果。</b>不写"系统会处理"，写"列表右上角显示『共 7 条』"——用户能自己判断这一步做对了没有。</li>
+    <li><b>需要判断的地方用决策表。</b>值班场景没人读段落。"什么情况去现场、什么情况远程复位"必须是四行表格，不是四段话。</li>
+    <li><b>中英同构。</b>同一编号、同一顺序、同一术语。英文不是中文的逐字翻译，是按英文技术写作惯例重写的同一份内容。</li>
+  </ul>
+
+  <div class="note">
+    <b>样例边界</b>
+    以下产品 StorLink 储能云平台为虚构示例，界面与数据用于演示写法，与任何厂商的真实产品无关。真实经历见第 07 节。
+  </div>
+
+  <div class="sheet">
+    <div class="sheet-hd">
+      <span>StorLink 储能云平台 · 用户手册</span>
+      <span>版本 3.2 ｜ 第 3 章 告警管理</span>
+    </div>
+
+    <h3>3.2　查看并处置一条告警</h3>
+
+    <p><b>本节解决什么。</b>值班期间收到一条告警，你需要判断它影响什么、要不要去现场、什么时候必须上报。</p>
+
+    <dl class="cond">
+      <dt>适用角色</dt><dd>运维工程师、站长</dd>
+      <dt>前置条件</dt>
+      <dd>账号已分配「站点运维」角色；目标站点的设备通信状态为「在线」。若状态为「离线」，先按 6.1 节排查通信，本节步骤不适用。</dd>
+    </dl>
+
+    <h4>操作步骤</h4>
+    <ol class="steps">
+      <li>在左侧导航栏选择 <b>告警中心</b>，然后选择 <b>活动告警</b>。
+        <span class="res"><i>结果</i>告警列表打开，按严重程度从高到低排列。未确认的告警左侧显示橙色圆点。</span></li>
+      <li>在筛选栏的 <b>站点</b> 下拉框中选择目标站点，单击 <b>查询</b>。
+        <span class="res"><i>结果</i>列表只保留该站点的活动告警。结果数量显示在列表右上角，例如「共 7 条」。</span></li>
+      <li>单击目标告警行右侧的 <b>详情</b>。
+        <span class="res"><i>结果</i>右侧抽屉展开，显示发生时间、影响设备、测点名称、当前值与阈值。</span></li>
+      <li>按表 3-1 判断处置方式。</li>
+      <li>处置完成后，在 <b>处置记录</b> 中填写 <b>处置措施</b> 与 <b>处置结果</b>，单击 <b>提交</b>。
+        <span class="res"><i>结果</i>告警状态变为「已确认」。若 15 分钟内未恢复，平台自动升级为 P1 并通知值班长。</span></li>
+    </ol>
+
+    <div class="tw">
+      <table>
+        <caption>表 3-1　告警处置决策表</caption>
+        <thead><tr><th style="width:46%">判断条件</th><th style="width:34%">处置方式</th><th style="width:20%">时限</th></tr></thead>
+        <tbody>
+          <tr><td>当前值已回到阈值内，且 30 分钟内未再次触发</td><td>在平台确认，无需到现场</td><td>当班内</td></tr>
+          <tr><td>设备通信中断或心跳丢失</td><td>先远程复位；复位失败则派单现场</td><td>15 分钟内</td></tr>
+          <tr><td>电池温度、绝缘或烟感类告警</td><td>立即停止充放电，派单现场</td><td>立即</td></tr>
+          <tr><td>影响并网点或全站功率</td><td>上报值班长，按站内应急预案执行</td><td>立即</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <b>注意</b>
+      未填写处置记录的告警会在每班交接时继续列出。交接班前请清空当班告警。
+    </div>
+
+    <div class="warn">
+      <b>警告</b>
+      停止充放电会中断当期调度指令。执行前请确认电网侧没有正在执行的调频或需量响应任务，否则可能触发考核。
+    </div>
+
+    <h4>常见问题</h4>
+    <div class="tw">
+      <table>
+        <caption>表 3-2　告警相关常见问题</caption>
+        <thead><tr><th style="width:30%">现象</th><th style="width:38%">原因</th><th style="width:32%">处理</th></tr></thead>
+        <tbody>
+          <tr><td>收不到告警短信</td><td>通知策略未绑定该站点；或值班手机号不在通讯录中</td><td>在 系统设置 → 通知策略 中核对绑定关系</td></tr>
+          <tr><td>同一告警反复出现</td><td>测量值在阈值附近抖动，反复越限</td><td>在告警规则中为该测点设置 5 分钟去抖窗口</td></tr>
+          <tr><td>无法确认告警</td><td>账号缺少「告警确认」权限</td><td>联系系统管理员分配权限</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <p>这一节只有一页半。把它乘上一本手册的规模，就是我要交付的东西：用户在任何一个步骤卡住时，都能在文档里找到下一步该做什么，而不是回群里问人。</p>
+
+  <div class="langbar"><span>ENGLISH VERSION · SAME SECTION, SAME NUMBERING</span></div>
+
+  <p>下面这一份不是上面那页的翻译，是按英文技术写作惯例重写的同一节内容。界面元素、动作动词、结果句式在两种语言里各自保持内部一致，读者不会因为切换语言而重新学一遍产品。</p>
+
+  <div class="sheet en">
+    <div class="sheet-hd">
+      <span>StorLink Energy Storage Cloud · User Manual</span>
+      <span>Version 3.2 | Chapter 3 Alarm Management</span>
+    </div>
+
+    <h3>3.2 Viewing and Handling an Alarm</h3>
+
+    <p><b>What this section covers.</b> During a shift, an alarm arrives. You need to decide what it affects, whether a site visit is required, and when to escalate.</p>
+
+    <p><b>Who this is for.</b> Operations engineers and site managers.</p>
+
+    <p><b>Before you start.</b> Your account has the Site Operations role, and the site's devices show Online status. If a device shows Offline, troubleshoot communication as described in section 6.1 before you continue.</p>
+
+    <h4>Procedure</h4>
+    <ol class="steps">
+      <li>In the left navigation pane, select <b>Alarm Center</b>, and then select <b>Active Alarms</b>.
+        <span class="res"><i>Result</i>The alarm list opens, sorted by severity, highest first. Unacknowledged alarms are marked with an orange dot.</span></li>
+      <li>In the <b>Site</b> list, select the target site, and then select <b>Search</b>.
+        <span class="res"><i>Result</i>The list shows only active alarms for that site. The result count appears at the top right of the list, for example, "7 results".</span></li>
+      <li>Next to the alarm, select <b>Details</b>.
+        <span class="res"><i>Result</i>A panel opens on the right showing when the alarm was raised, the affected device, the measurement point, the current value, and the threshold.</span></li>
+      <li>Use Table 3-1 to decide how to respond.</li>
+      <li>After you resolve the alarm, in <b>Handling Record</b>, enter the action taken and the outcome, and then select <b>Submit</b>.
+        <span class="res"><i>Result</i>The alarm status changes to Acknowledged. If the alarm does not clear within 15 minutes, the platform escalates it to P1 and notifies the shift supervisor.</span></li>
+    </ol>
+
+    <div class="tw">
+      <table>
+        <caption>Table 3-1&nbsp;&nbsp;Alarm response decision table</caption>
+        <thead><tr><th style="width:42%">Condition</th><th style="width:38%">Action</th><th style="width:20%">Deadline</th></tr></thead>
+        <tbody>
+          <tr><td>The value is back within threshold and does not re-trigger for 30 minutes</td><td>Acknowledge in the platform. No site visit.</td><td>Current shift</td></tr>
+          <tr><td>Device communication is lost or the heartbeat is missing</td><td>Reset remotely first; dispatch to the site if the reset fails</td><td>Within 15 minutes</td></tr>
+          <tr><td>Cell temperature, insulation, or smoke detection alarm</td><td>Stop charging and discharging immediately; dispatch to the site</td><td>Immediately</td></tr>
+          <tr><td>The grid connection point or site-wide power is affected</td><td>Escalate to the shift supervisor; follow the site emergency procedure</td><td>Immediately</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <b>Note</b>
+      Alarms without a handling record stay on the shift handover list. Clear the current shift's alarms before handover.
+    </div>
+
+    <div class="warn">
+      <b>Warning</b>
+      Stopping charge and discharge interrupts active dispatch commands. Before you stop, confirm that no primary frequency regulation or demand response task is running on the grid side; otherwise the site may incur a penalty.
+    </div>
+
+    <h4>Frequently asked questions</h4>
+    <div class="tw">
+      <table>
+        <caption>Table 3-2&nbsp;&nbsp;Common alarm issues</caption>
+        <thead><tr><th style="width:28%">Symptom</th><th style="width:40%">Cause</th><th style="width:32%">Resolution</th></tr></thead>
+        <tbody>
+          <tr><td>No alarm text message received</td><td>The notification policy is not bound to the site, or the on-duty number is not in the contact list</td><td>Check the binding in <b>Settings &gt; Notification Policy</b></td></tr>
+          <tr><td>The same alarm repeats</td><td>The measured value oscillates around the threshold</td><td>Set a 5-minute debounce window for the measurement point in the alarm rule</td></tr>
+          <tr><td>An alarm cannot be acknowledged</td><td>The account is missing the Alarm Acknowledge permission</td><td>Ask your administrator to grant the permission</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>英文版的三条纪律</b>
+    ① 祈使句、主动语态，全篇不用 "please"——手册不是客服话术；② 界面元素一律用产品里的英文原文（select、Submit、Handling Record），中文版对应「单击」「提交」「处置记录」，两边都只认自己产品的界面词；③ 结果句式统一为 "Result:"，与中文的「结果」一一对应，读者可以逐条比对。
+  </div>
+
+  <p class="tocback"><a href="#toc">↑ 返回目录</a></p>
+</section>
+
+<!-- ============ 03 作品二 ============ -->
+<section class="sec" id="s03">
+  <p class="chap">03</p>
+  <h2>作品二｜快速上手指南：新站接入后的 15 分钟自检<span class="en-sub">SAMPLE 02 — QUICK START CHECKLIST</span></h2>
+
+  <p class="lede">用户最怕的不是不会用，是不知道"怎么样算接好了"。这份清单把"接好"拆成六个可检查的点，每一点都给出期望值。</p>
+
+  <p>自检和操作步骤是两种东西，写法不能一样。步骤是顺序执行的，清单是并行核对的；步骤的每一步产生一个结果，清单的每一项要有一个<b>判定标准</b>——没有期望值，用户就无法判断这一项过没过。所以这里用表，不用编号段落。</p>
+
+  <div class="sheet">
+    <div class="sheet-hd">
+      <span>StorLink 储能云平台 · 快速上手指南</span>
+      <span>版本 3.2 ｜ 第 2 章 新站接入</span>
+    </div>
+
+    <h3>2.1　新站接入自检（15 分钟）</h3>
+    <p><b>适用角色。</b>站长、实施工程师。<b>执行时机。</b>站点首次接入完成后，一次性执行。六项全部通过，站点进入正常运行状态；任一项不通过，按最后一列处理后再重新检查该项。</p>
+
+    <div class="tw">
+      <table>
+        <caption>表 2-1　新站接入自检清单</caption>
+        <thead>
+          <tr><th class="col-n">#</th><th style="width:15%">检查项</th><th style="width:30%">操作</th><th style="width:27%">期望结果</th><th style="width:22%">不通过时</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="col-n">1</td><td><b>站点信息</b></td><td>站点管理 → 站点详情</td><td>站点名称、装机容量、并网方式与接入协议一致</td><td>与实施方核对接入协议</td></tr>
+          <tr><td class="col-n">2</td><td><b>设备在线率</b></td><td>设备管理 → 设备列表，按本站点筛选</td><td>在线率 100%，没有「未注册」设备</td><td>按 6.1 节排查通信链路</td></tr>
+          <tr><td class="col-n">3</td><td><b>测点采集</b></td><td>选择一台 PCS，打开实时监视</td><td>有功功率、SOC 有数值，且 1 分钟内刷新一次</td><td>检查采集配置与点表映射</td></tr>
+          <tr><td class="col-n">4</td><td><b>告警通知</b></td><td>告警中心 → 通知策略 → 发送测试告警</td><td>值班手机 1 分钟内收到短信</td><td>核对站点绑定与短信通道状态</td></tr>
+          <tr><td class="col-n">5</td><td><b>报表口径</b></td><td>运行报表 → 昨日发电量</td><td>与现场电表读数偏差 ≤ 2%</td><td>核对表底与互感器倍率</td></tr>
+          <tr><td class="col-n">6</td><td><b>远程控制权限</b></td><td>远程控制 → 功率设定</td><td>账号能看到「功率设定」并提交成功</td><td>分配「远程控制」角色</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <b>如果只有 3 分钟</b>
+      现场时间不够时，先做第 2、3、4 项——设备在线、测点有数、告警能收到。这三项不通过，站点等于没接入；其余三项可以在 24 小时内补。
+    </div>
+  </div>
+
+  <p>第 5 项的「偏差 ≤ 2%」不是一个随便定的数：它来自电表精度等级与互感器倍率误差的叠加。写文档的人如果不懂这个数怎么来的，就只能写"与现场一致"，用户拿着这句话没法判断。</p>
+
+  <p class="tocback"><a href="#toc">↑ 返回目录</a></p>
+</section>
+
+<!-- ============ 04 作品三 ============ -->
+<section class="sec" id="s04">
+  <p class="chap">04</p>
+  <h2>作品三｜从用户一句话到需求文档<span class="en-sub">SAMPLE 03 — REQUIREMENTS AND TECHNICAL DOC</span></h2>
+
+  <p class="lede">岗位第二条写的是"准确了解用户需求的目的"。关键词是"目的"——用户说出来的永远是方案，不是需求。</p>
+
+  <h3>起点：一句原话</h3>
+  <p>客户在群里发的原话是：</p>
+  <blockquote style="margin:16px 0 22px;padding:14px 20px;border-left:3px solid var(--accent);background:var(--accent-soft);font-family:var(--serif);font-size:17px;color:#1B4A44;max-width:36em">
+    "能不能在手机上看到昨天发了多少电，直接发给我领导，省得我每天手工做表。"
+  </blockquote>
+
+  <p>如果照着这句话做，交付物是一个"手机端报表页面"。但这句话里有三个没说的东西，必须先问出来：</p>
+
+  <div class="tw">
+    <table>
+      <caption>表 4-1　需求澄清</caption>
+      <thead><tr><th style="width:20%">要问的</th><th style="width:44%">客户的回答</th><th style="width:36%">对需求的结论</th></tr></thead>
+      <tbody>
+        <tr><td><b>谁看</b></td><td>站长和集团能源部，共 6 个人，都没有平台账号</td><td>交付面不能只在平台内，必须能推到平台外</td></tr>
+        <tr><td><b>看完做什么决定</b></td><td>看当天要不要调储能策略；集团看各站排名</td><td>只需要 4 个指标，多了反而没人看</td></tr>
+        <tr><td><b>现在怎么做</b></td><td>值班员每天早 8 点手工填 Excel，发微信群</td><td>真实目标是取消手工表，不是"看发电量"</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>所以这份需求的交付物不是"一个页面"，是<b>每天早上 8 点自动推送到企业微信的一页摘要，并且可以一键转发</b>。需求文档的第一段就应该写这句话，而不是写"新增报表功能"。</p>
+
+  <h3>1. 范围</h3>
+  <div class="tw">
+    <table>
+      <caption>表 4-2　本期范围</caption>
+      <thead><tr><th style="width:50%">本期做</th><th style="width:50%">本期不做（明确写出来）</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>每日 08:00 推送一页摘要到企业微信<br>摘要可转发为一张竖版图片<br>数据不完整时在摘要首行标注</td>
+          <td>自定义时间范围查询<br>多站汇总与排名<br>导出 Excel<br>短信通道</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>"不做"这一栏同样是需求的一部分。不写清楚，评审时每个人都会往里加一条。</p>
+
+  <h3>2. 验收标准</h3>
+  <p>验收标准必须能被测试执行，所以写成"给定—当—则"：</p>
+  <ol class="steps">
+    <li><b>AC-1</b>　给定站点昨日数据完整率 ≥ 95%，当日报生成时，摘要中的日发电量与「运行报表」页面的数值一致（误差为 0）。</li>
+    <li><b>AC-2</b>　给定数据完整率 &lt; 95%，摘要首行显示"数据不完整（完整率 xx%）"，且不显示环比数据。</li>
+    <li><b>AC-3</b>　给定用户点击「转发」，生成一张竖版图片，包含站点名、日期、日发电量、等效利用小时，不含任何告警详情。</li>
+  </ol>
+
+  <h3>3. 数据口径</h3>
+  <p>这一节是文档工程师最该抢的活。口径不写死，用户手册、接口文档、客户报表三处必然对不上。</p>
+  <div class="tw">
+    <table>
+      <caption>表 4-3　指标口径定义</caption>
+      <thead><tr><th style="width:16%">指标</th><th style="width:44%">定义</th><th style="width:24%">取数与计算</th><th style="width:16%">边界</th></tr></thead>
+      <tbody>
+        <tr><td><b>日发电量</b></td><td>结算日 00:00–24:00 内，并网点正向有功电量</td><td>关口表 15 分钟冻结值累加</td><td>不含厂用电</td></tr>
+        <tr><td><b>日充电量</b></td><td>同一时段内，并网点反向有功电量</td><td>同上</td><td>不含站内辅助用电</td></tr>
+        <tr><td><b>等效利用小时</b></td><td>日发电量 ÷ 装机容量</td><td>计算值，保留 1 位小数</td><td>装机容量取接入协议值</td></tr>
+        <tr><td><b>数据完整率</b></td><td>有值点数 ÷ 应采点数</td><td>按 96 点/日计算</td><td>&lt; 95% 视为不完整</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>4. 这次需求要改哪些文档</h3>
+  <p>需求评审通过的那一天，文档工作就开始，不是等开发做完。我在需求文档里直接附这张表，评审时和研发一起确认：</p>
+  <div class="tw">
+    <table>
+      <caption>表 4-4　受影响的文档清单</caption>
+      <thead><tr><th style="width:22%">文档</th><th style="width:24%">位置</th><th style="width:36%">改动</th><th style="width:18%">负责人</th></tr></thead>
+      <tbody>
+        <tr><td>用户手册</td><td>4.3 运行报表</td><td>新增「日报推送」一节：开启、接收人配置、关闭</td><td>我</td></tr>
+        <tr><td>接口说明</td><td>7.2 报表接口</td><td>新增 daily_summary 字段组及示例响应</td><td>我</td></tr>
+        <tr><td>常见问题</td><td>—</td><td>新增 2 条：收不到推送、指标显示不完整</td><td>我</td></tr>
+        <tr><td>发布说明</td><td>3.2.0</td><td>新增功能条目与已知限制</td><td>我</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>5. 待确认项</h3>
+  <p>需求文档里必须有一节"还没定的事"，并写明找谁定。否则这些坑会在开发中期变成返工：</p>
+  <ul class="tight" style="font-size:15px;color:var(--ink-2)">
+    <li>推送时间 08:00 是否与客户结算日切分一致？——待客户确认（张工）</li>
+    <li>转发图片是否需要带客户方 logo？——待产品确认</li>
+    <li>历史数据回补范围：仅近 30 天，还是全量？——待研发评估</li>
+  </ul>
+
+  <p class="tocback"><a href="#toc">↑ 返回目录</a></p>
+</section>
+
+<!-- ============ 05 作品四 ============ -->
+<section class="sec" id="s05">
+  <p class="chap">05</p>
+  <h2>作品四｜文档优化记录：从"看不下去"到"照着能做"<span class="en-sub">SAMPLE 04 — DOCUMENTATION IMPROVEMENT LOG</span></h2>
+
+  <p class="lede">岗位第三条："根据用户意见，优化文档，提升用户满意度。"改文档不是重写，是定位到具体句子。下面是完整的一次闭环。</p>
+
+  <div class="note">
+    <b>说明</b>
+    本节是方法演示，测试人数与指标为示例数据；改写前后的句子、卡点归类、以及最后写回规范的动作，都是我实际工作里的做法。
+  </div>
+
+  <h3>1. 问题从哪来</h3>
+  <p>"用户反馈文档不好用"这句话没法执行。我通常从三个地方收问题，并且只收能指到具体句子的：用户访谈、工单关键词、现场值班记录。这一次收上来 18 条，归到 4 类。</p>
+
+  <h3>2. 可用性测试</h3>
+  <p>请 5 名真实用户（3 名值班员、1 名站长、1 名新入职工程师）在只有文档的情况下完成 3 个任务，我只看，不提示。</p>
+  <div class="tw">
+    <table>
+      <caption>表 5-1　测试结果</caption>
+      <thead><tr><th style="width:34%">任务</th><th style="width:16%">首次成功率</th><th style="width:16%">平均完成时间</th><th style="width:34%">主要卡点</th></tr></thead>
+      <tbody>
+        <tr><td>找到某站点的活动告警</td><td>4 / 5</td><td>2′10″</td><td>不知道要先按站点筛选</td></tr>
+        <tr><td>判断一条温度告警要不要去现场</td><td>2 / 5</td><td>4′30″</td><td>决策表在小节末尾，翻不到</td></tr>
+        <tr><td>确认告警后清空交接列表</td><td>3 / 5</td><td>1′50″</td><td>「注意」块被当成装饰，直接跳过</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tw">
+    <table>
+      <caption>表 5-2　卡点归类</caption>
+      <thead><tr><th style="width:26%">类别</th><th style="width:14%">条数</th><th style="width:60%">典型表现</th></tr></thead>
+      <tbody>
+        <tr><td><b>术语不一致</b></td><td>6</td><td>同一对象在不同章节叫「告警」「报警」「事件」</td></tr>
+        <tr><td><b>关键信息位置太深</b></td><td>5</td><td>决定怎么处置的表格放在整节最后</td></tr>
+        <tr><td><b>结果不可验证</b></td><td>4</td><td>只写"系统会提示"，没写提示长什么样、在哪看</td></tr>
+        <tr><td><b>前置条件缺失</b></td><td>3</td><td>没写账号需要什么角色，用户点进去是灰的</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>3. 改写示例</h3>
+  <p>下面这一处是"结果不可验证"的典型。原文没有错，只是用户读完仍然不知道发生了什么。</p>
+
+  <div class="ba">
+    <div>
+      <h4>改写前</h4>
+      <p class="bad">系统支持对告警进行确认操作，确认后告警将不再提示。</p>
+    </div>
+    <div>
+      <h4>改写后</h4>
+      <p class="good">单击 <b>详情</b>，然后单击 <b>确认</b>。确认后该告警从活动列表移除，但仍保留在历史告警中，可按时间检索。</p>
+    </div>
+    <div class="why">
+      <b>为什么这么改：</b>原文只说了"不再提示"，用户的第一反应是"那我以后还能找到它吗"。改写后给出三个东西——入口（详情 → 确认）、状态变化（从活动列表移除）、找回路径（历史告警可检索）。一句话解掉一个疑问，用户就不用回群里问人。
+    </div>
+  </div>
+
+  <p>第二处是术语。全文统一为「告警」；「报警」只保留在描述设备本地声光提示的地方，并在术语表中登记两者的区别；「事件」不再作为同义词使用。这一条同时写进了第 06 节的风格指南第 9 条。</p>
+
+  <h3>4. 改完怎么知道有效</h3>
+  <div class="tw">
+    <table>
+      <caption>表 5-3　优化前后对比</caption>
+      <thead><tr><th style="width:30%">指标</th><th style="width:20%">改前</th><th style="width:20%">改后</th><th style="width:30%">测量方式</th></tr></thead>
+      <tbody>
+        <tr><td>任务首次成功率</td><td>60%</td><td>87%</td><td>同题复测，换 15 名用户</td></tr>
+        <tr><td>平均完成时间</td><td>2′50″</td><td>1′35″</td><td>同上，录屏计时</td></tr>
+        <tr><td>相关工单量</td><td>基线</td><td>下降约 40%</td><td>上线后 4 周，按关键词统计</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>指标不是用来汇报的，是用来判断"这次改法值不值得推广"的。如果复测没有改善，说明我改错了地方——那就回去看录屏，而不是再加一段说明。</p>
+
+  <h3>5. 固化</h3>
+  <p>一次优化如果没有写回规范，下一个人还会犯同样的错。这次沉淀了两条：结果必须可观察（风格指南第 7 条）、一个概念只有一个词（第 9 条）。下次写新章节时，这两条是检查项，不是建议。</p>
+
+  <p class="tocback"><a href="#toc">↑ 返回目录</a></p>
+</section>
+
+<!-- ============ 06 作品五 ============ -->
+<section class="sec" id="s06">
+  <p class="chap">06</p>
+  <h2>作品五｜文档体系：信息架构、写作规则、术语表、评审清单<span class="en-sub">SAMPLE 05 — DOCUMENTATION SYSTEM</span></h2>
+
+  <p class="lede">一个人写得好，靠手感；一个团队写得好，靠规范。这一节是我会带到岗位上的东西——不需要从零建，第一周就能用。</p>
+
+  <h3>6.1　文档地图</h3>
+  <p>先定"谁在什么场景下打开哪份文档"。这张表定不下来，后面每份文档都会重复别人的内容。</p>
+  <div class="tw">
+    <table>
+      <caption>表 6-1　产品文档地图</caption>
+      <thead><tr><th style="width:21%">读者</th><th style="width:37%">文档</th><th style="width:42%">它回答什么问题</th></tr></thead>
+      <tbody>
+        <tr><td>第一次接触产品的人</td><td>快速上手指南</td><td>我第一步做什么，怎么算接好了</td></tr>
+        <tr><td>日常操作人员</td><td>用户手册</td><td>这个操作具体怎么做，做错了会怎样</td></tr>
+        <tr><td>值班与运维</td><td>故障排查手册</td><td>出问题了先查哪里，什么情况必须上报</td></tr>
+        <tr><td>实施与集成方</td><td>部署指南、接口说明</td><td>怎么接入，字段什么意思，异常返回什么</td></tr>
+        <tr><td>全部读者</td><td>常见问题、发布说明</td><td>有没有人踩过这个坑，这个版本改了什么</td></tr>
+        <tr><td>内部写作与评审</td><td>风格指南、术语表、评审清单</td><td>按什么标准写，按什么标准过</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>6.2　十二条写作规则</h3>
+  <p>规则的作用是让评审有依据。"这句话读着别扭"没法执行，"违反第 3 条"可以。</p>
+  <div class="tw">
+    <table>
+      <caption>表 6-2　写作规则</caption>
+      <thead><tr><th class="col-n">#</th><th style="width:26%">规则</th><th style="width:60%">说明与反例</th></tr></thead>
+      <tbody>
+        <tr><td class="col-n">1</td><td><b>一句话一个动作</b></td><td>不把"打开、筛选、导出"塞进一句。反例：单击告警中心并筛选站点后导出。</td></tr>
+        <tr><td class="col-n">2</td><td><b>动词开头</b></td><td>不写"用户可以对告警进行确认"，写"单击 确认"。</td></tr>
+        <tr><td class="col-n">3</td><td><b>结果必须可观察</b></td><td>不写"系统会提示"，写"右上角显示『已保存』"。</td></tr>
+        <tr><td class="col-n">4</td><td><b>前置条件在前</b></td><td>账号角色、设备状态写在步骤之前，不藏在最后。</td></tr>
+        <tr><td class="col-n">5</td><td><b>判断用表格</b></td><td>超过三个分支就上表。段落里写"如果……否则……"必然漏读。</td></tr>
+        <tr><td class="col-n">6</td><td><b>危险操作单独成框</b></td><td>写清后果，不写"请谨慎操作"。例：停止充放电会中断当期调度指令。</td></tr>
+        <tr><td class="col-n">7</td><td><b>界面词与产品一致</b></td><td>产品叫"活动告警"，文档就不叫"当前告警"。</td></tr>
+        <tr><td class="col-n">8</td><td><b>缩写首次出现给全称</b></td><td>储能变流器（PCS），此后只用 PCS，且与术语表一致。</td></tr>
+        <tr><td class="col-n">9</td><td><b>一个概念一个词</b></td><td>告警、报警、事件是三件事，选一个词用一个词。</td></tr>
+        <tr><td class="col-n">10</td><td><b>数字带单位、带口径</b></td><td>"2%"要说明是偏差还是精度；"小于 95%"要说明是完整率。</td></tr>
+        <tr><td class="col-n">11</td><td><b>中英各自地道</b></td><td>不做逐字对译。英文用祈使句，全篇不用 please。</td></tr>
+        <tr><td class="col-n">12</td><td><b>结尾给验收方法</b></td><td>每节末尾写"做完了怎么确认"，让用户能自己判断完成。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>6.3　中英术语表</h3>
+  <p>术语表是双语文档的命门。它同时解决了三件事：英文怎么写、中文别乱叫、新人不用猜。</p>
+  <div class="tw">
+    <table>
+      <caption>表 6-3　术语表（节选）</caption>
+      <thead><tr><th style="width:30%">中文</th><th style="width:38%">English</th><th style="width:32%">说明 / 不用的说法</th></tr></thead>
+      <tbody>
+        <tr><td>储能电站</td><td>energy storage station</td><td>不写"储能站"</td></tr>
+        <tr><td>站点</td><td>site</td><td>产品中的管理单元，不用 station</td></tr>
+        <tr><td>储能变流器（PCS）</td><td>power conversion system (PCS)</td><td>不写"逆变器"</td></tr>
+        <tr><td>电池管理系统（BMS）</td><td>battery management system (BMS)</td><td></td></tr>
+        <tr><td>能量管理系统（EMS）</td><td>energy management system (EMS)</td><td></td></tr>
+        <tr><td>电池簇 / 电池模组</td><td>battery cluster / battery module</td><td>层级不同，不可互换</td></tr>
+        <tr><td>荷电状态（SOC）</td><td>state of charge (SOC)</td><td></td></tr>
+        <tr><td>健康状态（SOH）</td><td>state of health (SOH)</td><td></td></tr>
+        <tr><td>并网点</td><td>grid connection point</td><td>不写"接入点"</td></tr>
+        <tr><td>并网 / 孤岛运行</td><td>grid-connected / islanded operation</td><td>不写 off-grid operation</td></tr>
+        <tr><td>削峰填谷</td><td>peak shaving</td><td>不直译为 peak cutting</td></tr>
+        <tr><td>需量控制</td><td>demand control</td><td></td></tr>
+        <tr><td>一次调频</td><td>primary frequency regulation</td><td></td></tr>
+        <tr><td>充放电循环</td><td>charge-discharge cycle</td><td></td></tr>
+        <tr><td>额定功率 / 可用容量</td><td>rated power / available capacity</td><td>容量不写 capacity alone</td></tr>
+        <tr><td>告警</td><td>alarm</td><td>需要处置；不用 alert、warning</td></tr>
+        <tr><td>事件</td><td>event</td><td>状态变化记录，不要求处置</td></tr>
+        <tr><td>工单</td><td>work order</td><td>不写 ticket</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>6.4　评审清单</h3>
+  <p>文档提交评审前，作者自己先过一遍这八条。它能挡掉八成返工，也让评审会只讨论内容，不讨论格式。</p>
+  <div class="note" style="line-height:2.1">
+    <b>提交前自检</b>
+    □ 标题是用户的任务，不是功能名　　□ 每个步骤动词开头，一句话一个动作<br>
+    □ 每个步骤都有可观察的结果　　　　□ 前置条件写在步骤之前<br>
+    □ 分支判断已改成表格　　　　　　　□ 危险操作有独立警示框，写了后果<br>
+    □ 界面词与产品、截图完全一致　　　□ 新术语已进术语表，中英一一对应
+  </div>
+
+  <p class="tocback"><a href="#toc">↑ 返回目录</a></p>
+</section>
+
+<!-- ============ 07 真实经历 ============ -->
+<section class="sec" id="s07">
+  <p class="chap">07</p>
+  <h2>真实经历（脱敏）<span class="en-sub">VERIFIABLE EXPERIENCE, ANONYMISED</span></h2>
+
+  <p class="lede">不写公司名、产品代号、客户名。数字、规模和做法保留——那才是我要证明的东西。</p>
+
+  <div class="stats">
+    <div class="stat"><b>200+</b><span>以我撰写的规范文档为需求输入与范围依据的软件工程师</span></div>
+    <div class="stat"><b>15 万行</b><span>凭文档可在 3–5 天内上手维护的代码系统规模</span></div>
+    <div class="stat"><b>2 周</b><span>逆向补齐一个模块约 15 页核心流程规范</span></div>
+    <div class="stat"><b>3–4 千条</b><span>条目化管理、三层可追溯的需求与规范条目</span></div>
+  </div>
+
+  <div class="ev"><div class="ev-body">
+    <div class="ev-k">规范文档体系<br>3.5 年 · 专职</div>
+    <div class="ev-v">
+      <h4>一套被两百多名工程师当标准用的规范文档</h4>
+      <p>在通信网络软件领域担任规范与接口定义工程师：撰写需求与范围规范、模块行为规约、风险与应对，以及模块间交互与接口定义。文档的读者包括一个产品线的 200 余名软件工程师、六个子系统的系统工程师与架构师，测试工程师和用户说明工程师也以它为测试与用户文档的编写依据。文档是英文的，评审也是英文的。</p>
+    </div>
+  </div></div>
+
+  <div class="ev"><div class="ev-body">
+    <div class="ev-k">Docs-as-Code<br>版本与流水线</div>
+    <div class="ev-v">
+      <h4>文档不是 Word 文件，是仓库里的源文件</h4>
+      <p>设计文档用 reStructuredText 撰写，经 Sphinx 与 Git 版本管理，Jenkins 自动构建到内部文档站；每次修改自动渲染"修改前／修改后"双版本对比，直接支撑 PR 评审；每个发布版本对应一个文档版本，可追溯、可逐行比对。文档 PR 由相关领域技术主管、集成测试主管与关联领域负责人三方跨国评审后才合并。</p>
+    </div>
+  </div></div>
+
+  <div class="ev"><div class="ev-body">
+    <div class="ev-k">逆向文档化<br>2 周 · 15 页</div>
+    <div class="ev-v">
+      <h4>没有文档的模块，我把它读出来</h4>
+      <p>接手一个历史遗留模块时，核心流程没有文档，新人只能靠读代码上手。我用源码走读、执行日志、相邻模块接口比照，参考既有的设计文档还原设计意图，两周内补齐约 15 页核心流程规范，优先覆盖最容易出错的资源共享与初始化流程。过程中发现两个代码层缺陷——一处资源锁定后对端无法解锁，一处前传重传缺少幂等处理会触发严重告警——都推动了修复。</p>
+    </div>
+  </div></div>
+
+  <div class="ev"><div class="ev-body">
+    <div class="ev-k">条目化与多格式<br>3–4 千条</div>
+    <div class="ev-v">
+      <h4>同一套内容，按需出三种格式</h4>
+      <p>需求与规范条目在需求管理工具中做条目化管理，维护需求到设计、需求到测试、需求到用例三层追溯；基于工具自带的导出能力，按需生成 Word、HTML、PDF 三种格式的手册。这里说明白：导出能力是工具自带的，我负责的是条目结构、追溯关系和每次发布的导出组织，不是自建流水线。</p>
+    </div>
+  </div></div>
+
+  <div class="ev"><div class="ev-body">
+    <div class="ev-k">双语<br>12 年 · CET-6</div>
+    <div class="ev-v">
+      <h4>英文不是加分项，是工作语言</h4>
+      <p>在跨国团队工作 12 年，英文规范撰写、英文评审会参与与主持，每周 2–3 次跨时区会议，对接海外运营商客户。英文写作的习惯是技术写作的那一套：祈使句、主动语态、一个动作一句、术语表锁死——就是第 02 节英文样章里的写法。</p>
+    </div>
+  </div></div>
+
+  <div class="warn" style="margin-top:32px">
+    <b>边界，我在面试里也会这么说</b>
+    上面这些是规范文档和设计文档，读者是工程师，不是终端用户。这 12 年我没有专职写过面向终端客户的用户手册。这份作品集里的手册、清单、需求文档，是我按用户手册的标准原创写的——写法和判断都在，产品知识需要到岗后补。这一点我不打算含糊过去：文档工程师最不该做的事，就是让读者以为自己懂了。
+  </div>
+
+  <p class="tocback"><a href="#toc">↑ 返回目录</a></p>
+</section>
+
+<!-- ============ 08 方法 ============ -->
+<section class="sec" id="s08">
+  <p class="chap">08</p>
+  <h2>方法：给我一个陌生产品，前 7 天做什么<span class="en-sub">METHOD — FIRST SEVEN DAYS</span></h2>
+
+  <p class="lede">任职要求第 4 条写的是"能尽快学习掌握企业级产品"。这条最容易被当成软要求，其实它是文档岗的核心工序：你得先让自己懂，才有资格让用户懂。</p>
+
+  <p>下面这套流程我在上一份工作里跑过：一个 15 万行代码的模块，两周补齐约 15 页核心流程规范，新人凭它 3–5 天能上手维护。方法没变，换个产品照样能跑。</p>
+
+  <div class="tw">
+    <table>
+      <caption>表 8-1　七天上手流程</caption>
+      <thead><tr><th style="width:10%">天</th><th style="width:52%">做什么</th><th style="width:38%">产出</th></tr></thead>
+      <tbody>
+        <tr><td><b>D1</b></td><td>以用户身份把主流程走三遍：建站、接设备、看报表。每卡住一次记一条问题，不问人，先自己找</td><td>第一手问题清单（比任何需求文档都真实）</td></tr>
+        <tr><td><b>D2</b></td><td>画对象模型：站点—设备—测点—告警—工单之间的关系；逐个确认每个词的官方叫法</td><td>术语表初版、对象关系图</td></tr>
+        <tr><td><b>D3</b></td><td>找三类人各聊 20 分钟：运维（每天在干什么）、实施（哪里最容易接坏）、研发（哪些行为不能写进文档，为什么）</td><td>角色—任务—风险清单</td></tr>
+        <tr><td><b>D4</b></td><td>把用户要做的事拆成 12–15 条任务，按使用频率和出错代价排序</td><td>章节结构（不是功能目录）</td></tr>
+        <tr><td><b>D5</b></td><td>写一章样章，交给一个没看过产品的人照着做，我只看不提示</td><td>样章 + 卡点记录</td></tr>
+        <tr><td><b>D6</b></td><td>找开发与测试核对技术准确性，把口径写死（尤其是数字和单位）</td><td>技术校核记录</td></tr>
+        <tr><td><b>D7</b></td><td>定评审清单与术语表，约第一次评审；把剩下的章节排期</td><td>规范初版 + 交付计划</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>放到储能产品上，我会额外补三样</h3>
+  <p>方法通用，领域不通。储能产品有三处是通信软件里没有的，我不会假装自己已经会：</p>
+  <ul class="tight" style="font-size:15.5px;color:var(--ink-2);max-width:40em">
+    <li><b>电化学与电力系统常识</b>——SOC、倍率、循环寿命、并网标准。不懂这些，写不出"为什么这个值不能超过"。补法：先跟着实施跑一次现场，比读十份资料快。</li>
+    <li><b>现场作业的安全约束</b>——高压、消防、带电作业。手册里每一句涉及操作的话，都要问一句"照做会不会出事"。</li>
+    <li><b>电网侧的业务规则</b>——结算日怎么切、考核怎么算。这直接决定数据口径，也就是第 04 节那张表。</li>
+  </ul>
+
+  <p>这三样我现在没有，但我有补它的路径：进现场、问对人、把答案写进口径表。文档工程师的价值不在于已经知道，而在于<b>知道去哪里问，并且把答案固定下来</b>。</p>
+
+  <p class="tocback"><a href="#toc">↑ 返回目录</a></p>
+</section>
+
+<!-- ============ 09 联系 ============ -->
+<section class="sec end" id="s09">
+  <p class="chap">09</p>
+  <h2>联系与进一步材料<span class="en-sub">CONTACT</span></h2>
+
+  <p class="lede">如果你只看三句话：</p>
+
+  <p style="font-family:var(--serif);font-size:18px;line-height:2;color:#1B4A44;max-width:34em">
+    一、我能把系统读懂，再写成人话——15 万行代码的模块，两周出 15 页规范。<br>
+    二、我的中英文是同一套标准，不是翻译关系。<br>
+    三、我知道文档的验收标准是"用户照着做能做完"，不是"写完了"。
+  </p>
+
+  <h3>为什么是文档岗</h3>
+  <p>我做规范文档这些年，最花时间的从来不是"写"，是让人愿意读：把二十页的接口定义压成三页流程图，把工程师之间心照不宣的约定变成能检索、能交接的条目。这件事我做得最好，也做得最久。产品文档面向的是更没有耐心的读者——不看就得打电话问人的那种。那正是我想做的难度。</p>
+
+  <dl class="contact">
+    <dt>姓名</dt><dd>万金晶</dd>
+    <dt>现居</dt><dd>杭州（可随时到岗）</dd>
+    <!-- 公开页已脱敏：完整联系方式（电话 / 邮箱 / 微信）随简历附件或招聘平台沟通提供，不写入公开网页 -->
+    <dt>联系方式</dt><dd>电话 / 邮箱 / 微信 · 见简历附件</dd>
+  </dl>
+
+  <h3>我可以先做的事</h3>
+  <p>如果贵司愿意给一次机会，不需要先发产品资料给我：把现在对外或对内的用户手册给我一章，我在两天内交一份 500 字左右的可改进清单——指出哪几句用户会卡住、该补什么、按什么顺序补。看完再决定要不要聊。</p>
+
+  <p>写文档这件事，我说的每一句都可以被检验。这也是我把作品集做成文档的原因。</p>
+
+  <p style="margin-top:44px;font-size:13px;color:var(--muted);border-top:1px solid var(--rule);padding-top:16px;max-width:none">
+    万金晶 · 技术文档作品集 v1.0 · 2026-12 · 文档编号 TW-PF-2026-12<br>
+    样例产品 StorLink 为虚构示例；真实经历已脱敏。
+  </p>
+</section>
+
+<div class="bar no-print" id="bar">
+  <button type="button" onclick="window.print()">打印 / 导出 PDF</button>
+</div>
+
+<script>
+(function(){
+  var bar = document.getElementById('bar');
+  if (!bar) return;
+  function sync(){
+    bar.classList.toggle('on', window.scrollY > window.innerHeight * 0.88);
+  }
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+</body>
+</html>
