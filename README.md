@@ -37,6 +37,7 @@ tw-portfolio/
 │   ├── index.md           # 站点首页 / 分组导航
 │   ├── _static/mermaid/   # 本地 Mermaid 渲染引擎（离线渲染，不依赖 CDN）
 │   ├── _static/uml/       # PlantUML 预渲染产物（SVG，页面直接引用）
+│   ├── user_docs/            # 用户文档样例：中英文产品使用手册 + 文档优化案例（反馈闭环）
 │   ├── 01_getting_started/   # 快速开始 / 安装指南
 │   ├── 02_design_docs/       # 设计文档
 │   │   ├── hld_r1.md / hld_r2.md / hld_r3.md  # Release 级 HLD（分版本演进）
@@ -68,8 +69,9 @@ tw-portfolio/
 - 参考：API 参考、库参考、工具链
 - 开发实践：编程指南、性能优化、移植指南
 - 发布与支持：发布说明、FAQ
+- 用户文档样例：产品使用手册（中文）、Product User Guide（英文）、文档优化案例
 - 文档类型样例（跨域作品）：射频单元掉电排障指南
-- 关于本文档体系：methodology
+- 关于本文档体系：岗位作品索引（文档工程师岗位逐条映射）、methodology
 
 > 技术内容板块（编程指南 / 库 / 工具 / 性能 / 移植）为体系骨架：章节结构、术语、评审与发布流程
 > 由本文档体系负责，具体技术内容由领域专家贡献。

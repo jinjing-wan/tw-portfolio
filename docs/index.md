@@ -7,6 +7,7 @@
 作品集包含两类样例：
 - **主线示例项目 · AI 推理 GPU 软件栈文档体系** —— 覆盖入门 / 设计（HLD）/ API 参考 / 需求 / 开发 / 发布 / 流程的完整文档栈；
 - **跨域文档类型样例** —— 如「射频单元掉电排障指南」，展示跨技术领域的文档写作迁移能力（见下方「文档类型样例（跨域作品）」）。
+- **用户文档样例（中英文产品手册 + 文档优化案例）** —— 企业级软件产品使用手册（中文 / English）与用户反馈驱动的文档优化闭环；面向文档工程师岗位的逐条作品映射见 [岗位作品索引](07_about/job_portfolio_index.md)。
 
 站点按交付成熟度分两层：
 **HLD / API 参考 / 需求文档 / FAQ** —— 可评审的规范样例，架构分层、接口契约、评审流程由本文档体系产出；
@@ -110,6 +111,24 @@ feature/requirements_writing_guide
 changerequest/change_requests
 ```
 
+## 用户文档样例（中英文产品手册）
+
+:::{note}
+以下样本对应企业级软件产品文档场景：为产品编写**中英文使用手册**，以及
+**根据用户反馈优化文档**的完整案例闭环。产品载体为本文档体系中的
+「公司文档初始化工具」，内容基于该产品真实功能。岗位作品导航见
+[岗位作品索引](07_about/job_portfolio_index.md)。
+:::
+
+```{toctree}
+:maxdepth: 1
+:caption: 用户文档样例
+
+user_docs/product_user_guide_zh
+user_docs/product_user_guide_en
+user_docs/doc_optimization_case
+```
+
 ## 文档类型样例（跨域作品）
 
 :::{note}
@@ -131,6 +150,7 @@ cross_domain_samples/troubleshooting_radio_power_down
 :maxdepth: 1
 :caption: 关于本文档体系
 
+07_about/job_portfolio_index
 07_about/methodology
 ```
 
