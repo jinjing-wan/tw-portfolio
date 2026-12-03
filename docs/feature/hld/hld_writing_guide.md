@@ -165,13 +165,15 @@ docs/feature/hld/
 
 ## 9. 与功能级 HLD 的关系（对照）
 
-| 维度 | 项目级 HLD（本规范） | 功能级 HLD（02_design_docs/hld_writing_guide.md） |
-| --- | --- | --- |
-| 粒度 | 一条高层级需求（HL） | 单功能 / 单接口 |
-| 读者 | 多部门干系人 | SW / RAN 工程师 |
-| 正文语言 | 中文 | 英文 |
-| 表头 | 含 Feature ref | 含 Feature / LLR |
-| 图 | 组件图（总体）+ 时序图（交互） | 类图（参数）+ 时序图（调用） |
-| 核心产出 | 谁在什么条件做什么、用什么工具、产出什么 | 单功能的参数、时序、异常、告警 |
+| 维度 | 项目级 HLD（本规范） | 用例 / 模块级 HLD | 功能级 HLD（02_design_docs/hld_writing_guide.md） |
+| --- | --- | --- | --- |
+| 粒度 | 一条高层级需求（HL） | 单个用例（UC）/ 模块（MOD） | 单功能 / 单接口 |
+| 读者 | 多部门干系人 | SW / RAN 工程师 | SW / RAN 工程师 |
+| 正文语言 | 中文 | 英文 | 英文 |
+| 标题前缀 | HL 名称 | `UC:` / `MOD0:` | 功能名 |
+| 表头 | 含 Feature ref | 含 Features Ref. / Req Ref. | 含 Feature / LLR |
+| 图 | 组件图（总体）+ 时序图（交互） | 时序图（消息流 + 异常） | 类图（参数）+ 时序图（调用） |
+| 核心产出 | 谁在什么条件做什么、用什么工具、产出什么 | 单用例消息怎么走、报什么警、引哪个模块 | 单功能的参数、时序、异常、告警 |
 
-两者通过 **Feature ref / LL 编号** 挂钩：项目级 HL 拆出 LL，功能级 HLD 挂某个 LL 或 Feature。
+三层通过 **Feature ref / Req Ref / LL 编号** 串联：项目级 HL 拆出 LL → 用例级把某个 LL / Feature 落成单个可测 UC。
+**用例 / 模块级（最细一层）的写法与可复用提示词见同目录 [`boam_uc_hld_guide.md`](boam_uc_hld_guide.md)**（诺基亚 BOAM 模板风）。

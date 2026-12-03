@@ -92,8 +92,6 @@ def main() -> None:
         f"catch(e){{mermaid=(await import(\"{MERMAID_CDN}\")).default;}}",
     )
 
-    out.write_text(html, encoding="utf-8")
-
     # 4) 复制 _static 整目录，保证 url() 图片 / mermaid chunks 可解析
     static_src = BUILD / "_static"
     if static_src.is_dir():
@@ -103,6 +101,24 @@ def main() -> None:
                 shutil.rmtree(static_dst)
             shutil.copytree(static_src, static_dst)
             print(f"已复制 _static 资源 -> {static_dst}")
+
+    # 4b) 复制 _images（Sphinx 把文档内图片归并到此处），否则图片引用断链
+    images_src = BUILD / "_images"
+    if images_src.is_dir():
+        images_dst = out.parent / "_images"
+        if images_dst.resolve() != images_src.resolve():
+            if images_dst.exists():
+                shutil.rmtree(images_dst)
+            shutil.copytree(images_src, images_dst)
+            print(f"已复制 _images 资源 -> {images_dst}")
+
+    # 4c) 归一化 _images / _static 引用的相对深度：独立预览的 html 与资源同级，
+    #     但 Sphinx 产物里的引用按构建时的嵌套深度写（../../_images、../_static…），
+    #     统一剥掉前导 ../，使其相对于本 html 目录解析，避免断链。
+    html = re.sub(r'(src|href)="(\.\./)+(_images/[^"]+)"', r'\1="\3"', html)
+    html = re.sub(r'(src|href)="(\.\./)+(_static/[^"]+)"', r'\1="\3"', html)
+
+    out.write_text(html, encoding="utf-8")
 
     print(f"自包含页面: {out}")
     print(f"  内联样式 {len(inlined_css)}: {', '.join(inlined_css) or '(无)'}")

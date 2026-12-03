@@ -1707,6 +1707,8 @@ Sphinx 构建静态站呈现，统一「类型 / 模块 / 版本」目录结构�
    hld/actors_pmo
    hld/actors_hr
    hld/hld_writing_guide
+   hld/boam_uc_hld_guide
+   hld/hl03_uml_demo
 
 - 高层级设计总览（总体架构图 + 导航）：:doc:`hld/overview`
 - HL-01 建立统一文档库：:doc:`hld/hl01_unified_repo`
@@ -1718,6 +1720,7 @@ Sphinx 构建静态站呈现，统一「类型 / 模块 / 版本」目录结构�
   客户支持 :doc:`hld/actors_customer_support`、市场售前 :doc:`hld/actors_presales`、
   管理层 PMO :doc:`hld/actors_pmo`、HR 新人培训 :doc:`hld/actors_hr`
 - HLD 书写规范与框架提示词：:doc:`hld/hld_writing_guide`
+- 用例级 / 模块级 HLD 书写规范（诺基亚 BOAM 风，最细一层）：:doc:`hld/boam_uc_hld_guide`
 
 子页面（支撑材料）
 ---------------------------------

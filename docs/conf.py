@@ -61,6 +61,13 @@ mermaid_light_theme = "default"
 # 说明：HLD 页面的正式图示采用 PlantUML 预渲染 SVG
 # （源文件 docs/**/uml/*.puml，渲染脚本 scripts/render_uml.py）。
 
+# -- HLD 图示：预渲染可移植 SVG（A 路线，本项目采用）------------
+# 源文件 docs/feature/hld/uml/*.puml → scripts/render_uml.py 渲染为 SVG →
+# scripts/embed_uml_font.py 内嵌子集化中文字体 → 提交入库。
+# 构建期零 JVM、零依赖；SVG 自带字体，GitHub/任意浏览器/CI 均正确显示。
+# （B 路线「构建期 ..uml::」在本项目 ubuntu CI 上缺中文字体会出方块，故不采用；
+#  对照说明见 docs/feature/hld/hl03_uml_demo.rst。）
+
 templates_path = ["_templates"]
 # _internal：内部完整版文档目录（含公司内部信息，仅内网构建，绝不随公开仓库发布）
 exclude_patterns = ["_build", "_internal", "Thumbs.db", ".DS_Store"]

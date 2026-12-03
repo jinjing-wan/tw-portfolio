@@ -33,6 +33,46 @@ device management, memory, streams, and events. Example symbols:
 from Doxygen XML by Breathe in the API reference project — zero hand-written
 duplication. Full list → <a href="../api/runtime.html">Runtime API</a>.
 
+## Launch & Error Handling — `gxLaunchKernel` / `gxGetLastError`
+
+Submission and failure reporting live on their own page, because they carry the
+one contract that cannot be inferred from a signature: a launch that returns
+success has only been **enqueued**. Argument faults and illegal instructions
+surface later, usually at the next synchronisation. Symbols:
+{cpp:func}`gxLaunchKernel`, {cpp:func}`gxGetLastError`,
+{cpp:func}`gxGetErrorString`. Full list →
+<a href="../api/execution.html">Launch & Error Handling</a>.
+
+:::{admonition} Why this deserves its own page
+:class: note
+
+An error-code table that lists every code but never says **when** each one is
+raised leaves the reader unable to act. Splitting launch from error retrieval
+forces the document to state the phase — enqueue-time, synchronisation-time, or
+teardown — instead of letting a hundred codes pile up in one flat list.
+:::
+
+## Beyond signatures: what a compatibility layer's docs must carry
+
+The symbol list is the easy part. A stack that is *compatible with* an
+established API — which is the normal situation for GPU vendors entering an
+ecosystem that already has one — has a second documentation obligation that no
+signature table can satisfy: **the divergence list**.
+
+The two mainstream porting strategies produce two different deliverables:
+
+| Porting strategy | What changes at the source level | What the docs must ship |
+|---|---|---|
+| Symbol renaming | Every call renamed into the vendor namespace (e.g. an allocation call becomes `musaMalloc`, and the tooling ships on the order of several hundred mapping rules) | A complete old-name → new-name mapping table, plus the unsupported subset |
+| Source-level bridge | Calls keep their original names; a vendor compiler and bridge layer translate them | A list of interfaces the bridge does **not** cover, plus per-interface behaviour differences |
+
+Either way, the value of the documentation sits in the **10% that does not
+carry over**, not in the 90% that does: precision differences, changed default
+stream semantics, unsupported attributes, silently different error codes. That
+content is written from a migration matrix and validated against real ports —
+it cannot be generated from headers, and it is the part of the job that a
+template-driven static site generator has no answer for either.
+
 ## Operator Library — `gxGemm` / `gxConv2dForward` / …
 
 The highest layer: performance-critical NN primitives (matrix multiply,
